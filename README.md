@@ -45,3 +45,14 @@ In Next.js 16, `params` does not give us the value right away because it is a Pr
 
 ### Why must `error.tsx` start with `"use client"`?
 An error screen has to be a Client Component to catch errors. It also has a Try again button that needs to work when clicked in the browser.
+
+## Lab 3 Answers
+
+### Which of your files are Client Components, and why?
+`app/projects/project-search.tsx` and `app/projects/[slug]/favorite-button.tsx` are Client Components because they use `useState` to remember typed text and clicks. `app/projects/error.tsx` is one too, because error screens have to be.
+
+### Why is your /projects page not a Client Component?
+It only reads the project data and shows the list, with no state or clicks, so it can stay on the server. The interactive search part is in its own small file.
+
+### How does the list get from the server page to the search box?
+The server page imports the projects and passes them to `ProjectSearch` as a prop (`projects={projects}`). The search box then filters that list as you type.
